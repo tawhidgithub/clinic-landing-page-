@@ -1,0 +1,23 @@
+.ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-lotus-deep);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  animation: fill 7s linear both;
+}
+
+@keyframes fill {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}

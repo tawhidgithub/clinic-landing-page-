@@ -1,0 +1,87 @@
+/* Phone: the figure stands beside the buttons, so both are on screen. */
+.layout {
+  display: grid;
+  grid-template-areas:
+    "intro intro"
+    "figure picker"
+    "answer answer";
+  grid-template-columns: 7.5rem 1fr;
+  column-gap: 1.25rem;
+  row-gap: 1.5rem;
+}
+
+.intro {
+  grid-area: intro;
+}
+
+.picker {
+  grid-area: picker;
+  max-width: 32rem;
+}
+
+.figure {
+  grid-area: figure;
+  display: flex;
+  justify-content: center;
+  height: 20rem;
+}
+
+.answer {
+  grid-area: answer;
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-areas:
+      "intro figure answer"
+      "picker figure answer";
+    grid-template-columns: 1.25fr 0.72fr 0.85fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: 2rem;
+    row-gap: 1.75rem;
+  }
+
+  .intro {
+    align-self: end;
+  }
+
+  .picker {
+    align-self: start;
+  }
+
+  .figure {
+    align-self: center;
+    height: min(72vh, 38rem);
+  }
+
+  .answer {
+    align-self: center;
+  }
+}
+
+/* Short laptop screens: a smaller title and tighter gaps, so every
+   button is on the first screen. */
+@media (min-width: 64rem) and (max-height: 54rem) {
+  .layout {
+    row-gap: 1rem;
+    padding-block: 0.75rem;
+  }
+
+  .intro h1 {
+    font-size: min(5.2vw, 10.5svh);
+  }
+
+  .intro h1 span {
+    margin-top: 0.5rem;
+    font-size: 0.62em;
+  }
+
+  .intro p {
+    margin-top: 0.75rem;
+  }
+
+  .picker > :last-child {
+    margin-top: 1rem;
+  }
+}

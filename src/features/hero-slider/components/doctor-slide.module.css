@@ -1,0 +1,102 @@
+/* The room behind the curtains. Deep colours make the white coats
+   stand out. */
+.room {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  padding-top: 5rem;
+  background: var(--room);
+  color: #ffffff;
+}
+
+.room :focus-visible {
+  outline-color: #ffffff;
+}
+
+.blueRoom {
+  --room: var(--color-curtain-deep);
+  --room-dark: #0a4a6b;
+  --curtain: var(--color-curtain);
+}
+
+.lotusRoom {
+  --room: var(--color-lotus-deep);
+  --room-dark: #7d1f3e;
+  --curtain: var(--color-lotus);
+}
+
+/* The size follows the screen height too, so long names always fit. */
+.name {
+  font-size: clamp(2.1rem, min(5vw, 10svh), 5.5rem);
+  font-stretch: 122%;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+/* Phone: name and photo first, then a darker panel with the buttons.
+   The first part leaves room for the header (5rem), the buttons
+   (5.25rem), the slider buttons (3.5rem) and the action bar (4.25rem),
+   so everything fits on the first screen. */
+.layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.firstPart {
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - 18rem - env(safe-area-inset-bottom));
+  min-height: 22rem;
+}
+
+.photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.panel {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  background: var(--room-dark);
+}
+
+/* Desktop: text on the left, photo on the right. "display: contents"
+   lets the parts inside both wrappers use the same grid. */
+@media (min-width: 64rem) {
+  .layout {
+    display: grid;
+    grid-template-areas:
+      ". photo"
+      "heading photo"
+      "details photo"
+      "actions photo"
+      ". photo";
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: 2rem;
+  }
+
+  .firstPart,
+  .panel {
+    display: contents;
+  }
+
+  .heading {
+    grid-area: heading;
+  }
+
+  .details {
+    grid-area: details;
+  }
+
+  .actions {
+    grid-area: actions;
+  }
+
+  .photo {
+    grid-area: photo;
+  }
+}

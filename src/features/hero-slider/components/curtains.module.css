@@ -1,0 +1,34 @@
+.curtains {
+  position: absolute;
+  inset: 5rem 0 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Soft folds. They squeeze together as the curtain is drawn aside. */
+.left,
+.right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background-color: var(--curtain);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.16) 0,
+    rgb(255 255 255 / 0.4) 26px,
+    rgb(0 0 0 / 0.05) 58px,
+    rgb(255 255 255 / 0.28) 82px,
+    rgb(0 0 0 / 0.16) 118px
+  );
+}
+
+.left {
+  left: 0;
+  transform-origin: left;
+}
+
+.right {
+  right: 0;
+  transform-origin: right;
+}
